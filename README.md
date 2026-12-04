@@ -17,6 +17,10 @@ Service Desk local-first para gestão de chamados, SLA, ativos e suporte a endpo
   <img alt="Languages pt-BR and English" src="https://img.shields.io/badge/languages-pt--BR%20%7C%20en-4f4b45">
 </p>
 
+![Operations Center — Central de Operações em pt-BR, tema Dark](docs/screenshots/release-1.0.0/03-operations-ptbr-dark.png)
+
+_Captura do Operations Center, da release 1.0.0 (versão atual: 1.0.1)._
+
 ## Apresentação em vídeo
 
 https://github.com/user-attachments/assets/9ccf35d5-9703-4008-8dfe-d918862362b8
