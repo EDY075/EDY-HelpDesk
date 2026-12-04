@@ -67,11 +67,6 @@ export function createAuthMiddleware(prisma: DatabaseClient, idleMinutes: number
   };
 }
 
-export function requireAuth(req: Request, _res: Response, next: NextFunction): void {
-  if (!req.auth) return next(new HttpError(401, "Unauthorized", "Authentication is required."));
-  next();
-}
-
 export function enforceOrigin(webOrigin: string) {
   return (req: Request, _res: Response, next: NextFunction): void => {
     if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return next();
