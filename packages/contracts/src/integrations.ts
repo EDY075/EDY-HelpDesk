@@ -52,6 +52,4 @@ export const settingsOverviewSchema = z.object({
   integrations: z.object({ externalEnabled: z.boolean(), portfolioDemoLock: z.boolean() }).strict(),
 }).strict();
 
-export type IntegrationOverview = z.infer<typeof integrationOverviewSchema>;
-export type IntegrationSummary = z.infer<typeof integrationSummarySchema>;
 export type AnalyticsIntegrationEnvelope = z.infer<typeof analyticsIntegrationEnvelopeSchema>;

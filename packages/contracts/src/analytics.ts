@@ -17,7 +17,6 @@ export const reportTypeSchema = z.enum([
   "KnowledgeReport", "SecurityCaseReport", "AuditSummary",
 ]);
 export const exportFormatSchema = z.enum(["CSV", "JSON"]);
-export const exportJobStatusSchema = z.enum(["Queued", "Running", "Succeeded", "Failed", "Expired"]);
 export const datePresetSchema = z.enum(["today", "7d", "30d", "custom"]);
 
 export const dateRangeQuerySchema = z.object({
@@ -46,5 +45,3 @@ export const createReportJobSchema = z.object({
 
 export type AnalyticsEnvelope = z.infer<typeof analyticsEnvelopeSchema>;
 export type ReportType = z.infer<typeof reportTypeSchema>;
-export type ExportFormat = z.infer<typeof exportFormatSchema>;
-export type ExportJobStatus = z.infer<typeof exportJobStatusSchema>;

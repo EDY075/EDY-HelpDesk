@@ -3,7 +3,6 @@ import { z } from 'zod';
 export const diagnosticActionIds = ['windows.system.summary','windows.resource.usage','windows.services.important','windows.update.status','network.ip.configuration','network.gateway.validate','network.dns.validate','network.route.summary','eventlog.query'] as const;
 export type DiagnosticActionId = typeof diagnosticActionIds[number];
 export const actionIdSchema = z.enum(diagnosticActionIds);
-export const diagnosticStatuses = ['Queued','Running','Succeeded','Failed','TimedOut','Cancelled'] as const;
 export const severitySchema = z.enum(['Healthy','Info','Warning','Critical','Unknown']);
 export const eventParameters = z.object({logName:z.enum(['System','Application']),level:z.enum(['Critical','Error','Warning','Information']),timeWindow:z.enum(['1h','6h','24h','7d']),limit:z.number().int().min(1).max(100).default(50)}).strict();
 export const emptyParameters = z.object({}).strict();

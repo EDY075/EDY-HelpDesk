@@ -97,7 +97,3 @@ export const siemEnvelopeSchema = z.object({
 
 export type SecuritySeverity = z.infer<typeof securitySeveritySchema>;
 export type SecurityCaseStatus = z.infer<typeof securityCaseStatusSchema>;
-export type SecurityEvidenceType = z.infer<typeof securityEvidenceTypeSchema>;
-export type SecurityEscalationRequest = z.infer<typeof securityEscalationRequestSchema>;
-export type SecurityEvidenceRequest = z.infer<typeof securityEvidenceRequestSchema>;
-export type SiemEnvelope = z.infer<typeof siemEnvelopeSchema>;
