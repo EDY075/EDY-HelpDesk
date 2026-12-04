@@ -260,7 +260,3 @@ export function formatRelative(value: string | number | Date) {
   if (Math.abs(hours) < 24) return formatter.format(hours, 'hour');
   return formatter.format(Math.round(hours / 24), 'day');
 }
-
-export function languageLabel(language: AppLanguage) {
-  return language === 'pt-BR' ? 'Português (Brasil)' : 'English';
-}

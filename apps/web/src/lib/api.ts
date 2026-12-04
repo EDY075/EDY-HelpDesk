@@ -35,9 +35,8 @@ export const ticketSchema = z.object({
 }).passthrough();
 
 export type Ticket = z.infer<typeof ticketSchema>;
-export type Person = z.infer<typeof personSchema>;
 export type Account = z.infer<typeof accountSchema>;
-export type NamedEntity = z.infer<typeof namedEntitySchema>;
+
 
 export const activitySchema = z.object({
   id: z.string(), createdAt: z.string(), type: z.string().optional(), eventType: z.string().optional(),
@@ -45,8 +44,6 @@ export const activitySchema = z.object({
   content: nullableString, internal: z.boolean().optional(), details: z.unknown().optional(),
   actor: accountSchema.nullable().optional(), author: accountSchema.nullable().optional(),
 }).passthrough();
-export type ActivityItem = z.infer<typeof activitySchema>;
-
 const paginationSchema = z.object({ page: z.number().int().positive(), pageSize: z.number().int().positive(), total: z.number().int().nonnegative(), totalPages: z.number().int().nonnegative() });
 export const assetTypes = ['Desktop','Laptop','Server','Printer','NetworkDevice','Mobile','Other'] as const;
 export const assetStatuses = ['Active','InStock','Maintenance','Retired','Lost'] as const;
@@ -80,8 +77,6 @@ export const securityCaseSchema = z.object({
   evidence: z.array(securityEvidenceSchema).optional(), timeline: z.array(securityTimelineSchema).optional(), synthetic: z.boolean().optional(),
 }).passthrough();
 export type SecurityCase = z.infer<typeof securityCaseSchema>;
-export type SecurityEvidence = z.infer<typeof securityEvidenceSchema>;
-export type SecurityTimelineEntry = z.infer<typeof securityTimelineSchema>;
 const securityCaseListSchema = z.object({ data: z.array(securityCaseSchema), pagination: paginationSchema, synthetic: z.boolean().optional() });
 const assetSecurityCasesSchema = z.object({ data: z.array(securityCaseSchema), openCount: z.number().int().nonnegative(), synthetic: z.boolean().optional() });
 const securityDashboardSchema = z.object({
@@ -90,11 +85,8 @@ const securityDashboardSchema = z.object({
   casesBySeverity: z.record(z.number().int().nonnegative()).optional(), casesByStatus: z.record(z.number().int().nonnegative()).optional(),
   recentCases: z.array(securityCaseSchema).optional(), synthetic: z.boolean().optional(),
 }).passthrough();
-export type SecurityDashboard = z.infer<typeof securityDashboardSchema>;
 
 export type Session = z.infer<typeof sessionSchema>;
-export type OverviewMetrics = z.infer<typeof overviewSchema>;
-export type ReadinessStatus = z.infer<typeof readinessSchema>;
 export class ApiError extends Error {
   constructor(message: string, readonly status: number, readonly detail?: string, readonly requestId?: string) { super(message); this.name = 'ApiError'; }
 }
@@ -194,7 +186,6 @@ const analyticsSchema=z.object({
   security:z.object({open:z.number(),highCritical:z.number(),unassigned:z.number(),resolved:z.number(),falsePositive:z.number(),bySeverity:distributionSchema,byStatus:distributionSchema}),
   operations:z.object({attention:z.object({slaAtRisk:z.number(),slaBreached:z.number(),criticalTickets:z.number(),unassignedTickets:z.number(),endpointWarnings:z.number(),openSecurityCases:z.number()}),recent:z.object({tickets:z.array(z.unknown()),diagnostics:z.array(z.unknown()),securityCases:z.array(z.unknown())}),workload:z.array(z.object({id:z.string(),name:z.string(),total:z.number(),byStatus:distributionSchema})),health:z.object({api:z.string(),database:z.string(),diagnosticsWorker:z.string(),workerHeartbeatAt:z.string().nullable()})}),
 });
-export type AnalyticsData=z.infer<typeof analyticsSchema>;
 export type DateRangeSelection={range:'today'|'7d'|'30d'|'custom';from?:string;to?:string};
 export const getDashboard=(selection:DateRangeSelection)=>requestJson(`/api/v1/dashboard${qs(selection)}`,analyticsSchema);
 
@@ -211,7 +202,6 @@ export const reportTypes=['TicketReport','SlaReport','AssetReport','DiagnosticRe
 export const exportFormats=['CSV','JSON'] as const;
 const exportJobSchema=z.object({id:z.string(),requestedBy:z.string(),requestedByName:z.string().optional(),reportType:z.enum(reportTypes),format:z.enum(exportFormats),status:z.enum(['Queued','Running','Succeeded','Failed','Expired']),requestedAt:z.string(),startedAt:nullableString,completedAt:nullableString,expiresAt:z.string(),fileName:nullableString,fileSize:z.number().nullable().optional(),rowCount:z.number().nullable().optional(),errorCode:nullableString,downloadable:z.boolean().optional()}).passthrough();
 const reportListSchema=z.object({data:z.array(exportJobSchema),pagination:paginationSchema});
-export type ExportJob=z.infer<typeof exportJobSchema>;
 export const getReports=(page=1,pageSize=20)=>requestJson(`/api/v1/reports${qs({page,pageSize})}`,reportListSchema);
 export const createReport=(input:{reportType:(typeof reportTypes)[number];format:(typeof exportFormats)[number];filters:DateRangeSelection})=>requestJson('/api/v1/reports',exportJobSchema,{method:'POST',body:input});
 export const reportDownloadUrl=(id:string)=>`/api/v1/reports/${encodeURIComponent(id)}/download`;
