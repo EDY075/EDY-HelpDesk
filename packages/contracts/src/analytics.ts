@@ -9,7 +9,7 @@ export const analyticsEnvelopeSchema = z.object({
   generatedAt: z.string().datetime({ offset: true }),
   source: z.literal("edy-helpdesk"),
   dataset: analyticsDatasetSchema,
-  records: z.array(z.record(z.unknown())),
+  records: z.array(z.record(z.string(), z.unknown())),
 }).strict();
 
 export const reportTypeSchema = z.enum([

@@ -40,7 +40,7 @@ export const analyticsIntegrationEnvelopeSchema = z.object({
   source: z.literal("edy-helpdesk"),
   dataset: analyticsDatasetSchema,
   recordCount: z.number().int().nonnegative(),
-  records: z.array(z.record(z.unknown())),
+  records: z.array(z.record(z.string(), z.unknown())),
 }).strict().superRefine((value, context) => {
   if (value.recordCount !== value.records.length) context.addIssue({ code: z.ZodIssueCode.custom, path: ["recordCount"], message: "recordCount must match records.length" });
 });

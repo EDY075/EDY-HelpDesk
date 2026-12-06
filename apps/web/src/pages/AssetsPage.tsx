@@ -34,7 +34,6 @@ import {
   restoreAsset,
   updateAsset,
   type Asset,
-  type SecurityCase,
 } from "../lib/api";
 
 const label = (v: string) => v.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, c=>c.toUpperCase());
@@ -693,7 +692,7 @@ export function AssetDetailPage() {
             </header>
             {security.isPending ? <ListSkeleton /> : security.isError ? <ErrorState onRetry={() => void security.refetch()} /> : security.data?.data.length ? (
               <div className="security-compact-list">
-                {(security.data.data as SecurityCase[]).slice(0, 5).map((item) => <Link className="security-compact" to={`/security/cases/${item.id}`} key={item.id}><div><SecurityCaseCode value={securityCaseCode(item)} /><strong>{item.title}</strong><span>Potentially relevant · requires analyst review</span></div><SeverityBadge severity={item.severity} /><SecurityStatusBadge status={item.status} /></Link>)}
+                {security.data.data.slice(0, 5).map((item) => <Link className="security-compact" to={`/security/cases/${item.id}`} key={item.id}><div><SecurityCaseCode value={securityCaseCode(item)} /><strong>{item.title}</strong><span>Potentially relevant · requires analyst review</span></div><SeverityBadge severity={item.severity} /><SecurityStatusBadge status={item.status} /></Link>)}
               </div>
             ) : <div className="mini-empty">No security cases are linked to this endpoint.</div>}
           </section>

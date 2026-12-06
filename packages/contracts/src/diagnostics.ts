@@ -8,10 +8,10 @@ export const eventParameters = z.object({logName:z.enum(['System','Application']
 export const emptyParameters = z.object({}).strict();
 export function parseDiagnosticParameters(action:DiagnosticActionId,value:unknown) {return action==='eventlog.query'?eventParameters.parse(value):emptyParameters.parse(value);}
 const text=z.string().max(256), number=z.number().finite().nonnegative(), integer=number.int().max(Number.MAX_SAFE_INTEGER), date=z.string().datetime({offset:true});
-const ip=z.string().ip();
+const ip=z.union([z.ipv4(),z.ipv6()]);
 export const importantServices=['Dhcp','Dnscache','EventLog','LanmanWorkstation','W32Time','wuauserv','Spooler'] as const;
 const service=z.object({serviceName:z.enum(importantServices),displayName:text,status:z.enum(['Running','Stopped','Paused','StartPending','StopPending','ContinuePending','PausePending','Unknown']),startType:text.nullable()}).strict();
-const ipv4=z.string().ip({version:'v4'});
+const ipv4=z.ipv4();
 const adapter=z.object({name:text,status:z.literal('Up'),ipv4:z.array(ipv4).max(16),prefixes:z.array(z.number().int().min(0).max(32)).max(16),gateways:z.array(ipv4).max(8),dnsServers:z.array(ip).max(16),dhcpEnabled:z.boolean().nullable()}).strict();
 const route=z.object({destination:text,interfaceIndex:integer,gateway:ipv4,metric:integer}).strict();
 export const windowsEventSchema=z.object({timestamp:date,eventId:integer,level:z.enum(['Critical','Error','Warning','Information']),provider:text,message:z.string().max(2048)}).strict();

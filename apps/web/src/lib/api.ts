@@ -82,7 +82,7 @@ const assetSecurityCasesSchema = z.object({ data: z.array(securityCaseSchema), o
 const securityDashboardSchema = z.object({
   openSecurityCases: z.number().int().nonnegative(), highCriticalCases: z.number().int().nonnegative(),
   unassignedCases: z.number().int().nonnegative(), resolvedToday: z.number().int().nonnegative(),
-  casesBySeverity: z.record(z.number().int().nonnegative()).optional(), casesByStatus: z.record(z.number().int().nonnegative()).optional(),
+  casesBySeverity: z.record(z.string(), z.number().int().nonnegative()).optional(), casesByStatus: z.record(z.string(), z.number().int().nonnegative()).optional(),
   recentCases: z.array(securityCaseSchema).optional(), synthetic: z.boolean().optional(),
 }).passthrough();
 
