@@ -82,7 +82,8 @@
   },
   "overrides": {
     "deepmerge-ts": "8.0.0",
-    "effect": "^3.22.1"
+    "effect": "^3.22.1",
+    "minimatch@^10.0.0": "^11.0.10"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
