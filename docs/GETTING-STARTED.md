@@ -16,18 +16,18 @@ The public Windows launchers require Windows and never download Node.js, request
 From an extracted release source directory:
 
 ```bat
-setup-demo.bat
-start-demo.bat
+scripts\demo\setup-demo.bat
+scripts\demo\start-demo.bat
 ```
 
-`setup-demo.bat` checks the platform and toolchain, runs `npm ci`, creates a Git-ignored `.env` with a cryptographically generated local password, generates Prisma clients, applies migrations, and seeds synthetic data.
+`scripts\demo\setup-demo.bat` checks the platform and toolchain, runs `npm ci`, creates a Git-ignored `.env` with a cryptographically generated local password, generates Prisma clients, applies migrations, and seeds synthetic data.
 
-`start-demo.bat` validates the safe demo profile, starts API, Web, and the isolated Diagnostics Worker, tracks only its own supervised process tree, and opens `http://127.0.0.1:5173`.
+`scripts\demo\start-demo.bat` validates the safe demo profile, starts API, Web, and the isolated Diagnostics Worker, tracks only its own supervised process tree, and opens `http://127.0.0.1:5173`.
 
 Stop only that supervised demo:
 
 ```bat
-stop-demo.bat
+scripts\demo\stop-demo.bat
 ```
 
 Runtime state and local logs stay under `storage/demo-runtime/`, which is ignored by Git.

@@ -4,10 +4,12 @@ Use this index for the technical detail intentionally kept outside the project l
 
 ## Core
 
-- [Architecture](../ARCHITECTURE.md)
+- [Architecture](ARCHITECTURE.md)
 - [Security](../SECURITY.md)
-- [Roadmap](../ROADMAP.md)
+- [Roadmap](ROADMAP.md)
 - [Technical setup and operations](GETTING-STARTED.md)
+- [English README](README.en.md)
+- [Demo launchers (`scripts/demo/`)](../scripts/demo/setup-demo.bat)
 - [Release notes 1.0.1](RELEASE-NOTES-1.0.1.md)
 - [Release notes 1.0.0](RELEASE-NOTES-1.0.0.md)
 

@@ -1,72 +1,119 @@
 <p align="center">
-  <a href="README.md">Português</a> · <a href="README.en.md">English</a>
+  <a href="README.md">Português</a> · <a href="docs/README.en.md">English</a>
 </p>
 
-![EDY HelpDesk — IT Operations](docs/assets/edy-helpdesk-cover.svg)
+<p align="center">
+  <img src="docs/assets/edy-helpdesk-cover.svg" alt="EDY HelpDesk — IT Operations" width="100%">
+</p>
+
+<p align="center">
+  <img alt="Version 1.0.1" src="https://img.shields.io/badge/version-1.0.1-b7773d?style=flat-square">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-3d8060?style=flat-square"></a>
+  <img alt="Node 22.12+" src="https://img.shields.io/badge/Node.js-22.12%2B-4f4b45?style=flat-square&logo=node.js&logoColor=white">
+  <img alt="TypeScript 5.9" src="https://img.shields.io/badge/TypeScript-5.9-4f4b45?style=flat-square&logo=typescript&logoColor=white">
+  <img alt="Tests 249 passing" src="https://img.shields.io/badge/tests-249%20passing-3d8060?style=flat-square">
+  <img alt="Languages pt-BR | en" src="https://img.shields.io/badge/languages-pt--BR%20%7C%20en-4f4b45?style=flat-square">
+</p>
+
+<p align="center">
+  <a href="#demonstração">Demonstração</a> ·
+  <a href="#tour-visual">Tour visual</a> ·
+  <a href="#arquitetura-e-fluxo">Arquitetura e fluxo</a> ·
+  <a href="#quick-start">Quick Start</a> ·
+  <a href="docs/README.md">Documentação</a>
+</p>
+
+---
 
 # EDY HelpDesk
 
-Service Desk local-first para gestão de chamados, SLA, ativos e suporte a endpoints Windows. O projeto combina fluxos reais de IT Operations com diagnósticos read-only, segurança por padrão e uma demonstração de portfólio exclusivamente sintética.
+Service Desk **local-first** para gestão de chamados, SLA, ativos e suporte a endpoints Windows. O projeto combina fluxos reais de IT Operations com diagnósticos somente leitura, segurança por padrão e uma demonstração de portfólio exclusivamente sintética.
 
-<p>
-  <img alt="Version 1.0.1" src="https://img.shields.io/badge/version-1.0.1-b7773d">
-  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-3d8060"></a>
-  <img alt="Node 22.12+" src="https://img.shields.io/badge/Node.js-22.12%2B-4f4b45?logo=node.js&logoColor=white">
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.9-4f4b45?logo=typescript&logoColor=white">
-  <img alt="249 tests passing" src="https://img.shields.io/badge/tests-249%20passing-3d8060">
-  <img alt="Languages pt-BR and English" src="https://img.shields.io/badge/languages-pt--BR%20%7C%20en-4f4b45">
-</p>
+---
 
-![Operations Center — Central de Operações em pt-BR, tema Dark](docs/screenshots/release-1.0.0/03-operations-ptbr-dark.png)
+## Demonstração
 
-_Captura do Operations Center, da release 1.0.0 (versão atual: 1.0.1)._
-
-## Apresentação em vídeo
+### Vídeo de apresentação
 
 https://github.com/user-attachments/assets/9ccf35d5-9703-4008-8dfe-d918862362b8
 
-## Highlights
+### Navegação nas telas (Portfolio Demo)
 
-- 🎫 **Service Desk & Ticket Workflow** — lifecycle governado, assignment, timeline e optimistic locking.
-- ⏱️ **SLA Management** — pausa, retomada, risco e breach calculados sobre dados persistidos.
-- 💻 **Assets & Endpoint 360** — inventário, ownership, histórico e contexto de atendimento.
-- 🩺 **Windows Diagnostics** — catálogo read-only allowlisted, Worker isolado e zero comandos arbitrários.
-- 📚 **Knowledge Base** — artigos versionados, drafts, publicação e vínculo com chamados.
-- 🛡️ **Security Escalation** — Ticket → Security Case, evidências sanitizadas e trilha append-only.
-- 📊 **Operations & Reports** — dashboards, métricas e exports minimizados com dados reais da aplicação.
-- 🌎 **pt-BR / English** — temas Operations e Dark com preferências persistentes.
+<p align="center">
+  <img src="docs/assets/edy-helpdesk-tour.gif" alt="Tour animado do EDY HelpDesk — Central de Operações, Chamados, Endpoint 360, Diagnósticos e Caso de Segurança" width="880">
+</p>
 
-## Screenshots
+---
 
-Todas as telas abaixo usam **Portfolio Demo** e dados sintéticos.
+## Tour visual
 
-| Operations Center | Ticket Workspace |
-|---|---|
-| ![Central de Operações em pt-BR, tema Dark](docs/screenshots/release-1.0.0/03-operations-ptbr-dark.png) | ![Ticket Workspace em pt-BR, tema Operations](docs/screenshots/release-1.0.0/09-ticket-workspace-ptbr-operations.png) |
-| Endpoint 360 | Diagnostics |
-| ![Endpoint 360 em pt-BR, tema Operations](docs/screenshots/release-1.0.0/04-endpoint-360-ptbr-operations.png) | ![Diagnósticos locais em pt-BR, tema Operations](docs/screenshots/release-1.0.0/10-diagnostics-ptbr-operations.png) |
+Todas as telas abaixo utilizam a base sintética **Portfolio Demo**.
 
-[Ver todos os screenshots →](docs/screenshots/release-1.0.0/)
+<table>
+  <tr>
+    <td width="50%"><strong>Operations Center (Dark)</strong><br><img src="docs/screenshots/release-1.0.0/03-operations-ptbr-dark.png" alt="Central de Operações em pt-BR, tema Dark"></td>
+    <td width="50%"><strong>Ticket Workspace (Operations)</strong><br><img src="docs/screenshots/release-1.0.0/09-ticket-workspace-ptbr-operations.png" alt="Ticket Workspace em pt-BR, tema Operations"></td>
+  </tr>
+  <tr>
+    <td width="50%"><strong>Endpoint 360</strong><br><img src="docs/screenshots/release-1.0.0/04-endpoint-360-ptbr-operations.png" alt="Endpoint 360 em pt-BR, tema Operations"></td>
+    <td width="50%"><strong>Windows Diagnostics</strong><br><img src="docs/screenshots/release-1.0.0/10-diagnostics-ptbr-operations.png" alt="Diagnósticos locais em pt-BR, tema Operations"></td>
+  </tr>
+</table>
+
+[Ver todas as capturas →](docs/screenshots/release-1.0.0/)
+
+---
+
+## Arquitetura e fluxo
+
+```mermaid
+flowchart LR
+  U["Operador / Técnico"] --> W["Web App (React + Vite + TanStack Query)"]
+  W -- "/api/v1" --> A["API Modular (Express + Prisma + Zod)"]
+  A --> D[("SQLite Local / PostgreSQL")]
+  A --> J["Diagnostic Job Queue"]
+  J --> K["Isolated Worker (Allowlist)"]
+  K --> P["PowerShell Read-Only (Sem Elevação)"]
+  A --> O["Transactional Outbox (Security Escalation)"]
+```
+
+Web, API e Diagnostics Worker executam em processos isolados com contratos versionados, trilha append-only, locking otimista e estratégia SQLite → PostgreSQL. [Arquitetura completa →](docs/ARCHITECTURE.md)
+
+---
+
+## Estrutura organizada do projeto
+
+| Caminho | Responsabilidade |
+| --- | --- |
+| `apps/` | Aplicações desacopladas (`web`, `api`, `diagnostics-worker`) |
+| `packages/` | Contratos compartilhados, domínio, config e test-utils |
+| `prisma/` | Migrations SQLite/PostgreSQL e seed sintético |
+| `scripts/demo/` | Launchers Windows (`setup-demo.bat`, `start-demo.bat`, `stop-demo.bat`) e supervisor Node |
+| `docs/` | Arquitetura, ADRs, especificação OpenAPI, roadmap, versão em inglês e mídia |
+| `tests/` | **249/249** testes unitários/integração e **51/51** E2E Playwright |
+
+---
+
+## Destaques & Segurança
+
+- **Service Desk & SLA:** ciclo governado, timeline, pausa/retomada e cálculo de risco/breach persistido.
+- **Assets & Endpoint 360:** inventário, vínculo com chamados e contexto operacional.
+- **Windows Diagnostics:** worker isolado com catálogo read-only allowlisted (`requiresElevation=false`).
+- **Security Escalation:** escalonamento *Ticket → Security Case* com evidências sanitizadas e trilha append-only.
+- **Temas e idiomas:** `pt-BR` e `en`, nos temas *Operations* e *Dark*.
+
+---
 
 ## Quick Start
 
-### Opção A — Demo rápida no Windows
+### Opção A — Demo rápida no Windows (`scripts/demo/`)
 
 1. Baixe o [source code atual da branch main](https://github.com/EDY075/EDY-HelpDesk/archive/refs/heads/main.zip) e extraia a pasta.
-2. Execute `setup-demo.bat` uma vez.
-3. Guarde a senha demo gerada localmente e exibida ao final do setup.
-4. Execute `start-demo.bat`; o navegador abrirá `http://127.0.0.1:5173`.
-5. Ao terminar, execute `stop-demo.bat`.
+2. Execute [`scripts/demo/setup-demo.bat`](scripts/demo/setup-demo.bat) uma vez e anote a senha demo gerada localmente.
+3. Execute [`scripts/demo/start-demo.bat`](scripts/demo/start-demo.bat); o navegador abrirá `http://127.0.0.1:5173`.
+4. Ao terminar, execute [`scripts/demo/stop-demo.bat`](scripts/demo/stop-demo.bat).
 
-Contas sintéticas disponíveis:
-
-```text
-demo.admin
-demo.technician
-demo.viewer
-```
-
-A senha não fica no GitHub: ela é criada no seu computador e armazenada somente no `.env` ignorado pelo Git.
+Contas sintéticas disponíveis: `demo.admin`, `demo.technician` e `demo.viewer` (a senha fica somente no `.env` local ignorado pelo Git).
 
 ### Opção B — Setup manual
 
@@ -75,103 +122,39 @@ git clone https://github.com/EDY075/EDY-HelpDesk.git
 cd EDY-HelpDesk
 npm ci
 copy .env.example .env
-```
-
-Defina no `.env` uma `DEMO_SEED_PASSWORD` local com pelo menos 12 caracteres. Depois:
-
-```powershell
+# defina DEMO_SEED_PASSWORD (>= 12 caracteres) no .env
 npm run db:generate
 npm run db:migrate
 npm run db:seed
 npm run dev
 ```
 
-Requisitos: Windows, Linux ou macOS; Node.js `>=22.12.0`; npm `>=10`. Veja o [guia técnico de instalação](docs/GETTING-STARTED.md) para configuração avançada.
+Requisitos: Node.js `>=22.12.0` e npm `>=10`. Consulte [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md).
 
-## Download & Try
+---
 
-- [GitHub Release v1.0.1](https://github.com/EDY075/EDY-HelpDesk/releases/tag/v1.0.1)
-- [Source code — main](https://github.com/EDY075/EDY-HelpDesk)
+## Testes e qualidade
 
-O source archive oficial da branch `main` ou da release `v1.0.1` mais os launchers públicos cobre o fluxo Download → Setup → Start → Browser. Nenhum ZIP duplicado, executável ou banco pré-carregado é necessário.
-
-## Architecture
-
-```mermaid
-flowchart LR
-  U[User] --> W[React + Vite]
-  W --> A[API /api/v1]
-  A --> D[(SQLite / PostgreSQL)]
-  A --> J[Diagnostic Job]
-  J --> K[Isolated Worker]
-  K --> P[Allowlisted read-only PowerShell]
-  A --> O[Transactional Outbox]
-```
-
-Web, API e Diagnostics Worker são processos separados. A aplicação é um modular monolith com contratos versionados, outbox transacional e estratégia SQLite → PostgreSQL. [Arquitetura completa →](ARCHITECTURE.md)
-
-## Security by Design
-
-- Diagnostics Worker isolado e PowerShell restrito ao catálogo server-owned.
-- `requiresElevation=false`, sem shell arbitrário, remediação ou alvo remoto.
-- RBAC deny-by-default, sessões server-side e proteção de origem/CSRF.
-- Audit trail append-only e optimistic locking nas mutações concorrentes.
-- Portfolio Demo bloqueia diagnósticos reais e integrações externas.
-- API e Vite escutam em localhost por padrão; erros públicos são sanitizados.
-
-[Controles, threat model e disclosure →](SECURITY.md)
-
-## Tech Stack
-
-| Camada | Tecnologias |
-|---|---|
-| Web | React, TypeScript, Vite, React Router, TanStack Query |
-| API | Node.js, Express, Prisma, Zod, Pino |
-| Data | SQLite local, projeção PostgreSQL, migrations versionadas |
-| Quality | Vitest, Supertest, Playwright, ESLint |
-
-## Languages & Themes
-
-- **Languages:** Português do Brasil (`pt-BR`) e English (`en`).
-- **Operations:** identidade graphite/charcoal com acento amber/copper.
-- **Dark:** alternativa mais escura e minimalista, sem estética cyber/neon.
-
-Idioma e tema podem ser alterados no login, menu da conta ou em **Configurações → Aparência** e persistem após reload.
-
-## Testing
-
-- **249/249** testes unitários e de integração.
-- **51/51** cenários E2E Playwright.
-- **434/434** checks da matriz responsiva aprovada.
-- Lint, typecheck, build, dependency audit, secret scan e database integrity aprovados na release `v1.0.1`.
+- **249/249** testes unitários/integração · **51/51** E2E Playwright · **434/434** checks da matriz responsiva.
 
 ```bash
 npm run check
+npm run test:demo-launchers
 npm run e2e
 npm run audit:dependencies
 npm run scan:secrets
 ```
 
-## Documentation
+---
 
-- [Documentation index](docs/README.md)
-- [Architecture](ARCHITECTURE.md) · [Security](SECURITY.md) · [Roadmap](ROADMAP.md)
-- [API documentation](docs/api/) · [Release notes](docs/RELEASE-NOTES-1.0.1.md)
-- [Production readiness](docs/operations/PRODUCTION-READINESS-BASELINE.md)
-- [Publication and security reports](docs/PUBLICATION-GATE-REPORT.md)
+## Documentação organizada
 
-## Known Limitations
-
-- Deploy público em Internet, TLS/proxy real e secret manager não foram validados.
-- A paridade PostgreSQL é verificada estaticamente; o cutover em servidor ao vivo permanece pendente.
-- Integrações EDY externas são opcionais, desabilitadas por padrão e fail-closed.
-
-[Production Readiness Baseline →](docs/operations/PRODUCTION-READINESS-BASELINE.md)
-
-## License
-
-Licenciado sob a [MIT License](LICENSE). Copyright (c) 2026 Edmilson Gomes.
-
-## Author / Portfolio
-
-Projeto de engenharia e portfólio de IT Operations publicado por [GitHub @EDY075](https://github.com/EDY075).
+| Documento | O que você encontra |
+| --- | --- |
+| [docs/README.md](docs/README.md) | Índice completo da documentação técnica |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Modular monolith, ADRs e arquitetura de processos |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Roadmap e evolução do produto |
+| [docs/README.en.md](docs/README.en.md) | English version of README |
+| [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md) | Setup técnico e operação local |
+| [docs/api/](docs/api/) | Contratos OpenAPI v1 e documentação das APIs |
+| [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md) · [LICENSE](LICENSE) | Threat model, histórico e licença MIT |

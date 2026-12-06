@@ -1,8 +1,8 @@
 <p align="center">
-  <a href="README.md">Português</a> · <a href="README.en.md">English</a>
+  <a href="../README.md">Português</a> · <a href="README.en.md">English</a>
 </p>
 
-![EDY HelpDesk — IT Operations](docs/assets/edy-helpdesk-cover.svg)
+![EDY HelpDesk — IT Operations](assets/edy-helpdesk-cover.svg)
 
 # EDY HelpDesk
 
@@ -10,7 +10,7 @@ A local-first Service Desk for ticket, SLA, asset, and Windows endpoint support.
 
 <p>
   <img alt="Version 1.0.1" src="https://img.shields.io/badge/version-1.0.1-b7773d">
-  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-3d8060"></a>
+  <a href="../LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-3d8060"></a>
   <img alt="Node 22.12+" src="https://img.shields.io/badge/Node.js-22.12%2B-4f4b45?logo=node.js&logoColor=white">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.9-4f4b45?logo=typescript&logoColor=white">
   <img alt="249 tests passing" src="https://img.shields.io/badge/tests-249%20passing-3d8060">
@@ -38,21 +38,21 @@ Every screen below uses **Portfolio Demo** and synthetic data.
 
 | Operations Center | Ticket Workspace |
 |---|---|
-| ![Operations Center in pt-BR, Dark theme](docs/screenshots/release-1.0.0/03-operations-ptbr-dark.png) | ![Ticket Workspace in pt-BR, Operations theme](docs/screenshots/release-1.0.0/09-ticket-workspace-ptbr-operations.png) |
+| ![Operations Center in pt-BR, Dark theme](screenshots/release-1.0.0/03-operations-ptbr-dark.png) | ![Ticket Workspace in pt-BR, Operations theme](screenshots/release-1.0.0/09-ticket-workspace-ptbr-operations.png) |
 | Endpoint 360 | Diagnostics |
-| ![Endpoint 360 in pt-BR, Operations theme](docs/screenshots/release-1.0.0/04-endpoint-360-ptbr-operations.png) | ![Local diagnostics in pt-BR, Operations theme](docs/screenshots/release-1.0.0/10-diagnostics-ptbr-operations.png) |
+| ![Endpoint 360 in pt-BR, Operations theme](screenshots/release-1.0.0/04-endpoint-360-ptbr-operations.png) | ![Local diagnostics in pt-BR, Operations theme](screenshots/release-1.0.0/10-diagnostics-ptbr-operations.png) |
 
-[View all screenshots →](docs/screenshots/release-1.0.0/)
+[View all screenshots →](screenshots/release-1.0.0/)
 
 ## Quick Start
 
 ### Option A — Quick Demo on Windows
 
 1. Download the [current main-branch source](https://github.com/EDY075/EDY-HelpDesk/archive/refs/heads/main.zip) and extract it.
-2. Run `setup-demo.bat` once.
+2. Run `scripts\demo\setup-demo.bat` once.
 3. Keep the locally generated demo password shown when setup completes.
-4. Run `start-demo.bat`; your browser opens `http://127.0.0.1:5173`.
-5. Run `stop-demo.bat` when finished.
+4. Run `scripts\demo\start-demo.bat`; your browser opens `http://127.0.0.1:5173`.
+5. Run `scripts\demo\stop-demo.bat` when finished.
 
 Synthetic accounts:
 
